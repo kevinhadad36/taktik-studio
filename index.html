@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taktik Studio — analyse vidéo sportive</title>
+<meta name="description" content="Codez vos matchs en direct ou en vidéo, analysez la timeline, la matrice et les statistiques, préparez vos montages. Gratuit, dans le navigateur.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand" aria-label="Taktik Studio">
+    <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#4be3b0"/><path d="M8 9h16M16 9v15" stroke="#07261c" stroke-width="3.2" stroke-linecap="round"/><circle cx="23" cy="21" r="3.2" fill="#07261c"/></svg>
+    <span>Taktik<b>Studio</b></span>
+  </div>
+  <nav class="menus" aria-label="Menus">
+    <button class="menu-btn" id="menuProject">Projet</button>
+    <button class="menu-btn" id="menuExport">Exporter</button>
+  </nav>
+  <button class="project-name" id="projectName" title="Renommer le projet">—</button>
+  <span class="save-state muted small" id="saveState" aria-live="polite"></span>
+  <div class="grow"></div>
+  <div class="top-actions">
+    <button class="ibtn" id="btnUndo" title="Annuler (Ctrl+Z)" aria-label="Annuler"></button>
+    <button class="ibtn" id="btnRedo" title="Rétablir (Ctrl+Y)" aria-label="Rétablir"></button>
+    <button class="ibtn" id="btnCapture" title="Capture en direct" aria-label="Capture en direct"></button>
+    <button class="ibtn" id="btnHelp" title="Raccourcis et aide" aria-label="Aide"></button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="player-area" aria-label="Lecteur vidéo">
+    <div class="player" id="player">
+      <div class="stage" id="stage">
+        <div class="screen main">
+          <video id="video" playsinline preload="auto"></video>
+          <canvas id="drawCanvas" aria-label="Zone de dessin"></canvas>
+          <div class="empty" id="emptyState"></div>
+          <div class="rec-badge" aria-hidden="true">● CAPTURE</div>
+        </div>
+        <div class="screen angle2" id="angle2Wrap" hidden>
+          <video id="video2" muted playsinline preload="auto"></video>
+          <span class="angle-tag">Angle 2</span>
+          <button class="ibtn tiny angle-close" id="btnAngleClose" title="Fermer l’angle 2" aria-label="Fermer l’angle 2">✕</button>
+        </div>
+      </div>
+      <div class="queue-chip" id="queueChip" hidden></div>
+      <div class="draw-bar" id="drawBar" hidden></div>
+      <div class="drop-hint">Dépose la vidéo ou le fichier à importer</div>
+    </div>
+    <div class="transport" id="transport"></div>
+  </section>
+
+  <aside class="side" aria-label="Outils d’analyse">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="tab-panels">
+      <section class="tab-panel" data-panel="code"></section>
+      <section class="tab-panel" data-panel="sorter" hidden></section>
+      <section class="tab-panel" data-panel="matrix" hidden></section>
+      <section class="tab-panel" data-panel="stats" hidden></section>
+      <section class="tab-panel" data-panel="playlists" hidden></section>
+      <section class="tab-panel" data-panel="settings" hidden></section>
+    </div>
+  </aside>
+
+  <section class="timeline-area" id="timelineArea" aria-label="Timeline">
+    <div class="tl-grip" id="tlGrip" title="Glisser pour agrandir la timeline"></div>
+    <div class="timeline" id="timeline"></div>
+  </section>
+</main>
+
+<div id="modalRoot"></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="ctxMenu" class="ctx" role="menu" hidden></div>
+<datalist id="dlGroups"></datalist><datalist id="dlCodes"></datalist><datalist id="dlLabelVals"></datalist>
+<input type="file" id="fileVideo" accept="video/*,.mkv" hidden>
+<input type="file" id="fileVideo2" accept="video/*,.mkv" hidden>
+<input type="file" id="fileImport" accept=".json,.xml,.csv,.txt" hidden>
+<input type="file" id="fileCodeWindow" accept=".json" hidden>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
